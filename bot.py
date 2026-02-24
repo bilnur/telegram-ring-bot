@@ -2,7 +2,7 @@ import telebot
 import os
 import math
 
-TOKEN = os.getenv('b32aaa09-e69d-407f-b9e3-36e9c1140f27')  # Токен из Railway!
+TOKEN = os.getenv('BOT_TOKEN')  # Токен из Railway!
 if not TOKEN:
     print("❌ BOT_TOKEN не найден!")
     exit()
@@ -54,3 +54,4 @@ while True:
     except Exception as e:
         print(f"⚠️ {e}")
         time.sleep(10)
+

@@ -1,21 +1,30 @@
 import telebot
 import os
 import math
+import time  # ✅ ДОБАВЛЕН ИМПОРТ!
 
-TOKEN = os.getenv('BOT_TOKEN')  # Токен из Railway!
+TOKEN = os.getenv('BOT_TOKEN')
 if not TOKEN:
-    print("❌ BOT_TOKEN не найден!")
-    exit()
+    print("❌ BOT_TOKEN не найден в Variables!")
+    print("Railway → Variables → BOT_TOKEN = ваш_токен")
+    exit(1)
 
-bot = telebot.TeleBot(TOKEN)
-print("✅ Бот инициализирован!")
+print(f"✅ Токен получен: {TOKEN[:20]}...")
+
+try:
+    bot = telebot.TeleBot(TOKEN)
+    print("✅ Бот инициализирован!")
+except Exception as e:
+    print(f"❌ Ошибка бота: {e}")
+    print("Проверьте токен в @BotFather /mybots")
+    exit(1)
 
 h, k = 63, 424
 r_outer, r_inner = 15.4, 27.9
 
 @bot.message_handler(commands=['start'])
 def start(message):
-    bot.reply_to(message, "🔍 x0 Dl (x0/2 автоматически)")
+    bot.reply_to(message, "🔍 Кольцевой бот!\nx0 Dl (x0/2)")
 
 @bot.message_handler(content_types=['text'])
 def calc(message):
@@ -25,7 +34,7 @@ def calc(message):
         d = abs(x0 - h)
         
         if d > r_inner:
-            bot.reply_to(message, f"❌ Нет\nd={d:.1f}")
+            bot.reply_to(message, f"❌ Нет пересечения\nd={d:.1f}")
             return
         
         hi = math.sqrt(r_inner**2 - d**2)
@@ -50,8 +59,8 @@ def calc(message):
 print("🚀 Railway бот запущен!")
 while True:
     try:
-        bot.polling(none_stop=True)
+        bot.polling(none_stop=True, interval=3, timeout=60)
     except Exception as e:
-        print(f"⚠️ {e}")
-        time.sleep(10)
-
+        print(f"⚠️ Ошибка: {e}")
+        print("⏳ Перезапуск через 10 сек...")
+        time.sleep(10)  # ✅ Теперь импортировано!
